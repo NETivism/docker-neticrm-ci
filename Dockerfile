@@ -32,20 +32,20 @@ WORKDIR /
 RUN \
   apt-get update && \
   apt-get install -y \
-    php8.1 \
-    php8.1-cgi \
-    php8.1-cli \
-    php8.1-curl \
-    php8.1-imap \
-    php8.1-gd \
-    php8.1-mysql \
-    php8.1-mbstring \
-    php8.1-xml \
-    php8.1-memcached \
-    php8.1-zip \
-    php8.1-bz2 \
-    php8.1-ssh2 \
-    php8.1-yaml
+    php8.3 \
+    php8.3-cgi \
+    php8.3-cli \
+    php8.3-curl \
+    php8.3-imap \
+    php8.3-gd \
+    php8.3-mysql \
+    php8.3-mbstring \
+    php8.3-xml \
+    php8.3-memcached \
+    php8.3-zip \
+    php8.3-bz2 \
+    php8.3-ssh2 \
+    php8.3-yaml
 
 RUN \
   curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer && \
