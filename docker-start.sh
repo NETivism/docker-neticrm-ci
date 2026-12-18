@@ -48,7 +48,9 @@ docker run -d \
   -e "DRUPAL_ROOT=/var/www/html" \
   -e "CIVICRM_TEST_DSN=mysqli://root@localhost/neticrmci" \
   -e "DRUPAL=$DRUPAL_VERSION" \
-  rg.netivism.com.tw/netivism/docker-neticrm-ci:$TAG_NAME
+  rg.netivism.com.tw/netivism/docker-neticrm-ci:$TAG_NAME \
+  /bin/bash -c '[ -f /.initialized ] && /init.sh & exec /usr/bin/supervisord'
 
-# install drupal
+# install drupal, later container starts (docker restart) rerun /init.sh
+docker exec $CONTAINER_NAME touch /.initialized
 docker exec $CONTAINER_NAME /init.sh
