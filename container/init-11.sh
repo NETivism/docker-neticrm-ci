@@ -4,10 +4,10 @@ while ! pgrep -u mysql mysqld > /dev/null; do sleep 3; done
 
 REPOSDIR=`pwd`
 if [ ! -f $REPOSDIR/civicrm-version.txt ]; then
-  REPOSDIR='/mnt/neticrm-10/civicrm'
+  REPOSDIR='/mnt/neticrm-11/civicrm'
 fi
 
-export DRUPAL=10
+export DRUPAL=11
 export DRUPAL_ROOT=/var/www/html
 DB="neticrmci"
 PW="123456"

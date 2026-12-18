@@ -2,7 +2,7 @@ name: Create and publish a Docker image
 
 on:
   push:
-    branches: ['drone-php5','drone-php7','drone-php8','drone-php8-d10','drone-php82-d10','drone-php83-d10']
+    branches: ['drone-php5','drone-php7','drone-php8','drone-php8-d10','drone-php82-d10','drone-php83-d10','drone-php83-d11']
   workflow_dispatch:
 
 jobs:

@@ -107,18 +107,15 @@ RUN \
   chmod +x /tmp/drupalmodule-download.sh
 
 RUN \
-  /tmp/drupal-download.sh 10 && \
+  /tmp/drupal-download.sh 11 && \
   mkdir -p /var/www/html/sites/all/modules && \
-  /tmp/drupalmodule-download.sh 10 && \
+  /tmp/drupalmodule-download.sh 11 && \
   mkdir -p /var/www/html/log/supervisor && \
-  mkdir -p /mnt/neticrm-10/civicrm
+  mkdir -p /mnt/neticrm-11/civicrm
 
-### Add drupal 10 related drush
-# robo 5.2.1-5.2.3 call Application::addCommand() which needs symfony/console >= 7.4,
-# drupal 10 pins console 6.4 so drush crashes; fixed in robo 5.2.4
+### Add drupal 11 related drush
 RUN \
-  cd /var/www/html && composer update && composer require drush/drush && \
-  composer require "consolidation/robo:^5.2.4"
+  cd /var/www/html && composer update && composer require drush/drush
 
 # we don't have mysql setup on vanilla image
 COPY container/mysql-init.sh /usr/local/bin/mysql-init.sh
@@ -128,7 +125,7 @@ ADD container/my.cnf /etc/mysql/my.cnf
 ADD container/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
 # add initial script
-ADD container/init-10.sh /init.sh
+ADD container/init-11.sh /init.sh
 
 # purge
 RUN \
@@ -139,5 +136,5 @@ RUN \
 # workers are served concurrently; read by php -S at start (PHP >= 7.4)
 ENV PHP_CLI_SERVER_WORKERS=4
 
-WORKDIR /mnt/neticrm-10/civicrm
+WORKDIR /mnt/neticrm-11/civicrm
 CMD ["/usr/bin/supervisord"]
