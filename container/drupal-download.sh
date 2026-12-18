@@ -4,7 +4,7 @@ if [ -z $1 ]; then
   exit;
 fi
 VERSION_PREFIX=$1
-LATEST_VERSION=$(curl -s "https://www.drupal.org/node/3060/release/feed" | grep -oE '<link>https://www\.drupal\.org/project/drupal/releases/[0-9]+\.[0-9]+\.[0-9]+</link>' | sed -E 's|<link>https://www\.drupal\.org/project/drupal/releases/([0-9]+\.[0-9]+\.[0-9]+)</link>|\1|' | grep "^${VERSION_PREFIX}\." | sort -V -r | head -1)
+LATEST_VERSION=$(curl -s "https://updates.drupal.org/release-history/drupal/current" | grep -oE "<version>${VERSION_PREFIX}\.[0-9]+\.[0-9]+</version>" | sed -E 's|</?version>||g' | sort -V -r | head -1)
 
 if [ -z "$LATEST_VERSION" ] && [ "$VERSION_PREFIX" != "7" ]; then
   echo "Error: No Drupal release matched version prefix '${VERSION_PREFIX}'." >&2
