@@ -6,9 +6,9 @@
 # updated after each push even though the tag stays the same.
 substitutions:
   _REGION: asia-east1
-  _TAG: cloudrun-php83-d10
+  _TAG: cloudrun-php83-d11
   # space separated Cloud Run Jobs using this image
-  _JOBS: neticrm-ci-test8-d10
+  _JOBS: neticrm-ci-test8-d11
 
 options:
   machineType: E2_HIGHCPU_8

@@ -4,10 +4,10 @@ while ! pgrep -u mysql mysqld > /dev/null; do sleep 3; done
 
 REPOSDIR=`pwd`
 if [ ! -f $REPOSDIR/civicrm-version.txt ]; then
-  REPOSDIR='/mnt/neticrm-10/civicrm'
+  REPOSDIR='/mnt/neticrm-11/civicrm'
 fi
 
-export DRUPAL=10
+export DRUPAL=11
 export DRUPAL_ROOT=/var/www/html
 DB="neticrmci"
 PW="123456"
@@ -49,7 +49,7 @@ if [ ! -f $DRUPAL_ROOT/sites/default/settings.php ]; then
   echo "Install Drupal ..."
   date +"@ %Y-%m-%d %H:%M:%S %z"
   sleep 5s
-  # site default and admin user timezone: drupal 10 otherwise defaults to UTC and
+  # site default and admin user timezone: drupal otherwise defaults to UTC and
   # civicrm dates (e.g. membership start date) differ from the tests between 00:00-08:00
   drush -vv --yes site-install standard --account-name=admin --db-url=mysql://root:@localhost/$DB --account-pass=$PW --site-name=netiCRM install_configure_form.date_default_timezone=Asia/Taipei
 

@@ -13,15 +13,15 @@
 # that bucket read-only at $SRC_DIR.
 #
 # Env:
-#   SRC_TARBALL     tarball path relative to $SRC_DIR, e.g. <sha>/src-d10.tar.gz
+#   SRC_TARBALL     tarball path relative to $SRC_DIR, e.g. <sha>/src-d11.tar.gz
 #                   (contains a top-level "civicrm/" directory). When empty,
 #                   use code already at $REPO_PATH (local debugging).
 #   SRC_DIR         GCS volume mount path (default: /mnt/src)
-#   DRUPAL          7 or 10 (default: 7)
+#   DRUPAL          7, 10 or 11 (default: 7)
 #   REPO_PATH       code path (default: /mnt/neticrm-$DRUPAL/civicrm)
 #   GIT_SHA         commit being tested, only used for report paths / logs
 #   GIT_REF         ref being tested, only used for logs
-#   STATUS_CONTEXT  name of this test variant, e.g. cloudrun/test8-d10
+#   STATUS_CONTEXT  name of this test variant, e.g. cloudrun/test8-d11
 #   REPORT_BUCKET   GCS bucket for result.tsv / log / playwright report
 #   RUN_ONLY        run only steps matching this regex (run-all.sh --only),
 #                   may contain spaces, e.g. "Smarty|Type test"
