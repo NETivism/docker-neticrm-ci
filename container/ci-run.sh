@@ -156,7 +156,8 @@ done
 wait "$init_pid"
 init_rc=$?
 [ "$init_rc" -eq 124 ] && finish 4 "Install timed out after ${INIT_TIMEOUT}s"
-code=$(curl -s -o /dev/null -w '%{http_code}' -m 30 "http://127.0.0.1:${RUNPORT}/")
+# not "/": the drupal 11 front page is /admin/welcome, 403 with a login form for anonymous
+code=$(curl -s -o /dev/null -w '%{http_code}' -m 30 "http://127.0.0.1:${RUNPORT}/user/login")
 log "init.sh exit $init_rc, drupal http check -> $code"
 case "$code" in
   2??|3??) ;;
