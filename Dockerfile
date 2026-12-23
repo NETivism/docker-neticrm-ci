@@ -117,9 +117,11 @@ RUN \
   mkdir -p /mnt/neticrm-10/civicrm
 
 ### Add drupal 10 related drush
+# COMPOSER_POLICY=0: testing image, never let security advisories block the install
 # robo 5.2.1-5.2.3 call Application::addCommand() which needs symfony/console >= 7.4,
 # drupal 10 pins console 6.4 so drush crashes; fixed in robo 5.2.4
 RUN \
+  export COMPOSER_POLICY=0 && \
   cd /var/www/html && composer update && composer require drush/drush && \
   composer require "consolidation/robo:^5.2.4"
 
