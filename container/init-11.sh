@@ -36,6 +36,9 @@ if [ ! -f $DRUPAL_ROOT/sites/default/settings.php ]; then
   # correct drush installation
   composer require drush/drush
 
+  # keep the mail of the test site in files. PHP ignores auto_prepend_file for a router script, so the router loads it.
+  sed -i "/^\$url = parse_url/i require_once '/usr/local/share/neticrm-ci/mail-log.php';" vendor/drush/drush/misc/d8-rs-router.php
+
   # add drush to PATH in bash.bashrc for future sessions
   if ! grep -q "/var/www/html/vendor/bin" /etc/bash.bashrc; then
     echo 'export PATH="/var/www/html/vendor/bin:$PATH"' >> /etc/bash.bashrc
