@@ -34,7 +34,7 @@ if [ ! -f $DRUPAL_ROOT/sites/default/settings.php ]; then
   composer update "drupal/core-*" --with-all-dependencies
 
   # correct drush installation
-  composer require drush/drush
+  composer require "drush/drush:^13.8" --with-all-dependencies
 
   # keep the mail of the test site in files. PHP ignores auto_prepend_file for a router script, so the router loads it.
   sed -i "/^\$url = parse_url/i require_once '/usr/local/share/neticrm-ci/mail-log.php';" vendor/drush/drush/misc/d8-rs-router.php
