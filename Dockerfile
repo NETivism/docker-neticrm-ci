@@ -127,7 +127,7 @@ RUN \
 # COMPOSER_POLICY=0: testing image, never let security advisories block the install
 RUN \
   export COMPOSER_POLICY=0 && \
-  cd /var/www/html && composer update && composer require drush/drush
+  cd /var/www/html && composer update && composer require "drush/drush:^13.8" --with-all-dependencies
 
 # we don't have mysql setup on vanilla image
 COPY container/mysql-init.sh /usr/local/bin/mysql-init.sh
