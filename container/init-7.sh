@@ -29,6 +29,10 @@ curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin
 composer global remove drush/drush
 composer global require drush/drush:8.5.0 --no-security-blocking --no-audit
 
+# keep the mail of the test site in files. PHP ignores auto_prepend_file for a router script, so the router loads it.
+D7_ROUTER=/root/.composer/vendor/drush/drush/commands/runserver/d7-rs-router.php
+grep -q mail-log.php $D7_ROUTER || sed -i "1a require_once '/usr/local/share/neticrm-ci/mail-log.php';" $D7_ROUTER
+
 # init mysql
 DB_TEST=`mysql -uroot -sN -e "SHOW databases"`
 MYSQL_ACCESS=$?
@@ -60,6 +64,10 @@ if [ ! -f $DRUPAL_ROOT/sites/default/settings.php ]; then
   drush --yes pm-enable neticrm_drush
   drush --yes variable-set civicrm_demo_sample_data_ci 1
   drush --yes pm-enable civicrm_demo
+  # receipt templates and tasks for the receipt tests
+  if [ -f $REPOSDIR/tests/ci/receipt-setup.php ]; then
+    drush php-script receipt-setup.php --script-path=$REPOSDIR/tests/ci
+  fi
   drush --yes variable-set error_level 0
 
   drush role-add-perm 1 'profile create,register for events,access CiviMail subscribe/unsubscribe pages,access all custom data,view event info,view public CiviMail content,make online contributions'
