@@ -26,6 +26,13 @@ RUN \
   apt-get update && \
   apt-get install -y ./wkhtmltox.deb && \
   rm -f wkhtmltox.deb
+COPY container/wkhtmltopdf.sh /usr/bin/wkhtmltopdf
+
+# neticrm-pdf
+COPY container/neticrm-pdf /usr/local/bin/neticrm-pdf
+
+# pdftotext and unzip, for tests that check the text of PDF files
+RUN apt-get install -y poppler-utils unzip
 
 # php
 WORKDIR /
@@ -63,6 +70,9 @@ RUN \
   echo "if has('mouse')" >> /etc/vim/vimrc.local && \
   echo "  set mouse=" >> /etc/vim/vimrc.local && \
   echo "endif" >> /etc/vim/vimrc.local
+
+# keep the mail of the test site in files, init.sh makes the drush router load it
+COPY container/mail-log.php /usr/local/share/neticrm-ci/mail-log.php
 
 ### develop tools
 ENV \
