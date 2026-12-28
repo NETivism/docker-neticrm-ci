@@ -73,6 +73,10 @@ if [ ! -f $DRUPAL_ROOT/sites/default/settings.php ]; then
   drush --yes pm:install civicrm_spgateway
   drush --yes pm:install neticrm_drush
   drush --yes pm:install civicrm_demo
+  # receipt templates and tasks for the receipt tests
+  if [ -f $REPOSDIR/tests/ci/receipt-setup.php ]; then
+    drush php:script receipt-setup.php --script-path=$REPOSDIR/tests/ci
+  fi
 
   # add permission for unit testing
   drush role-add-perm anonymous 'profile create,register for events,access CiviMail subscribe/unsubscribe pages,access all custom data,view event info,view public CiviMail content,make online contributions'
